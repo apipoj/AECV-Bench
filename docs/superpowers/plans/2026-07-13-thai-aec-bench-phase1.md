@@ -1748,7 +1748,7 @@ Must contain, in this order (write real prose, bilingual TH/EN section headers w
 
 - [ ] **Step 3: Write docs/PILOT_RUNBOOK.md**
 
-Step-by-step for the 10-20 drawing pilot (operational, no code): collect แบบบ้านเพื่อประชาชน PDFs → render PNG 200 DPI (`pdftoppm -png -r 200 in.pdf TH-0001`) → `scripts/preannotate.py` → rename/number drafts `TH-0001..` → verify in annotation app (expert checklist: counting labels, QA answers, anonymization for partner drawings) → move verified drafts to `dataset/annotations/` → run both benchmarks both languages → judge → leaderboard. Include the judging loop snippet:
+Step-by-step for the 10-20 drawing pilot (operational, no code). Pilot input: the 3 DPT (กรมโยธาฯ) drawing sets already collected at `/Users/apipoj/Code/AECV-Bench/refs/dpt/*.drawing.pdf` (~18 A4-landscape pages each; partner drawings deferred to a later phase, so no anonymization needed in this pilot). Flow: render PNG 200 DPI per page (`pdftoppm -png -r 200 in.pdf out_prefix`) → **page selection**: keep แปลนพื้น pages for counting; spec/elevation pages usable for OCR QA only (record in `metadata.sheet_type`) → `scripts/preannotate.py` → rename/number drafts `TH-0001..` → verify in annotation app (expert checklist: counting labels, QA answers; cross-check counts against the matching `*.boq.xls` quantity takeoff) → move verified drafts to `dataset/annotations/` → run both benchmarks both languages → judge → leaderboard. Include the judging loop snippet:
 
 ```bash
 for f in benchmark_result_qa_th/*.csv; do
